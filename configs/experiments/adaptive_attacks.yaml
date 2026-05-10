@@ -1,0 +1,42 @@
+title: "Adaptive attack evaluation under detection-aware threat model"
+task: evaluate_adaptive_attacks
+
+backends:
+  - vgg16
+  - resnet50
+
+adaptive:
+  steps: 100
+  restarts: 20
+  alpha: 0.00784
+  gamma_values: [0.1, 0.5, 1.0, 2.0, 5.0]
+  eot_samples: 30
+  convergence_restarts: 50
+  worst_case_gamma: 1.0
+  lambda_det: 5.0
+  margin: 0.1
+  surrogate_mode: smooth_surrogate
+  surrogate_beta: 25.0
+
+attacks:
+  - name: SS-PGD
+    type: sspgd
+    gamma: gamma_star
+  - name: Threshold-Targeted
+    type: threshold
+    gamma: gamma_star
+  - name: EOT+SS
+    type: eot_ss
+    gamma: gamma_star
+    eot_samples: 30
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - RA
+  - TPR
+  - AAMR
+
+seeds: [42, 123, 999]
+output: outputs/experiment_6

@@ -1,0 +1,38 @@
+title: "CIFAR-10-C corruption shift robustness"
+task: evaluate_cifar10c
+
+backends:
+  - vgg16
+  - resnet50
+
+corruptions:
+  - gaussian_noise
+  - shot_noise
+  - impulse_noise
+  - defocus_blur
+  - glass_blur
+  - motion_blur
+  - zoom_blur
+  - snow
+  - frost
+  - fog
+  - brightness
+  - contrast
+  - elastic_transform
+  - pixelate
+  - jpeg_compression
+
+severity_levels: [1, 2, 3, 4, 5]
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - StdRA
+  - RAaccepted
+  - FPR
+  - AAMR
+  - DSR
+
+seeds: [42, 123, 999]
+output: outputs/experiment_8

@@ -1,0 +1,31 @@
+title: "Probe decomposition analysis"
+task: evaluate_probe_decomposition
+
+backends:
+  - vgg16
+  - resnet50
+
+probe_subsets:
+  - all
+  - early_only
+  - middle_only
+  - late_only
+  - single_best
+  - pairwise_adjacent
+
+attacks:
+  - PGD (eps=8/255)
+  - AutoAttack-Linf (eps=8/255)
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - FPR
+  - ADR
+  - AAMR
+  - DSR
+  - AUROC
+
+seeds: [42, 123, 999]
+output: outputs/experiment_7

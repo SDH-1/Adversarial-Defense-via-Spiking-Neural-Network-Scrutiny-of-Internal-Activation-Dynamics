@@ -1,0 +1,28 @@
+figure: 6
+title: "DSR comparison across detection methods and attacks"
+task: visualize_dsr_comparison
+
+backends:
+  - vgg16
+  - resnet50
+
+attacks:
+  - FGSM (eps=8/255)
+  - PGD (eps=8/255)
+  - PGD (eps=16/255)
+  - DTMI
+  - CW
+  - DeepFool
+  - AutoAttack-Linf (eps=8/255)
+  - Square (Q=2000)
+  - HopSkipJump (Q=2000)
+
+baselines:
+  - Feature Squeezing
+  - MagNet
+  - LID
+  - Mahalanobis
+  - DPN-TNEA
+
+output_format: numerical_arrays
+output: outputs/fig6

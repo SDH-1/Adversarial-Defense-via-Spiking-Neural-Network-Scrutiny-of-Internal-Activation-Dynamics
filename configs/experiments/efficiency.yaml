@@ -1,0 +1,23 @@
+title: "Computational efficiency analysis"
+task: evaluate_efficiency
+
+backends:
+  - vgg16
+  - resnet50
+
+metrics:
+  - inference_time_ms
+  - gpu_memory_mb
+  - throughput_images_per_sec
+  - parameter_count
+  - flops
+
+components:
+  - DPN (hook + sensitivity + weight MLP + fusion)
+  - TNEA (T-step LIF simulation)
+  - Full DPN-TNEA pipeline
+
+batch_sizes: [1, 32, 128]
+
+seeds: [42, 123, 999]
+output: outputs/experiment_14

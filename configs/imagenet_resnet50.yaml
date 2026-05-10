@@ -1,0 +1,40 @@
+experiment: imagenet_resnet50
+backend: resnet50
+dataset: imagenet
+
+probes:
+  layer_names: ["layer1", "layer2", "layer3", "layer4"]
+  num_probes: 4
+
+training:
+  batch_size: 32
+  epochs: 30
+  lr: 0.0005
+  optimizer: AdamW
+  weight_decay: 0.01
+  train_samples: 50000
+
+attack_pool:
+  pgd: 0.333
+  dtmi: 0.333
+  cw: 0.334
+
+model:
+  proj_dim: 256
+  hidden1: 1024
+  hidden2: 512
+  output_dim: 2
+  num_steps: 15
+  lif_threshold: 1.0
+  lif_decay: 0.25
+  surrogate_beta: 25.0
+  dpn_temperature: 0.5
+
+loss:
+  contrastive_weight: 0.1
+  contrastive_margin: 0.3
+  entropy_lambda: 0.005
+
+pretrained_backbone: torchvision://resnet50
+checkpoint_output: checkpoints/resnet50_imagenet_dpn_tnea.pth
+output_dir: outputs/imagenet_resnet50

@@ -1,0 +1,49 @@
+title: "TNEA architecture comparison"
+task: evaluate_architecture_variants
+
+backends:
+  - vgg16
+  - resnet50
+
+variants:
+  - name: "DPN-TNEA (T=15, 2-layer LIF)"
+    num_steps: 15
+    hidden1: 1024
+    hidden2: 512
+  - name: "T=5 steps"
+    num_steps: 5
+    hidden1: 1024
+    hidden2: 512
+  - name: "T=30 steps"
+    num_steps: 30
+    hidden1: 1024
+    hidden2: 512
+  - name: "1-layer LIF"
+    num_steps: 15
+    hidden1: 1024
+    hidden2: 0
+  - name: "3-layer LIF"
+    num_steps: 15
+    hidden1: 1024
+    hidden2: 512
+    hidden3: 256
+  - name: "MLP (non-spiking)"
+    num_steps: 1
+    use_lif: false
+
+attacks:
+  - PGD (eps=8/255)
+  - AutoAttack-Linf (eps=8/255)
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - FPR
+  - ADR
+  - AAMR
+  - DSR
+  - AUROC
+
+seeds: [42, 123, 999]
+output: outputs/experiment_10

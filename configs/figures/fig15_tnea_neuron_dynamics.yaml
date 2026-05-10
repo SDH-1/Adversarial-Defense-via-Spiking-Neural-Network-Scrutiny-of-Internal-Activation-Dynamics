@@ -1,0 +1,23 @@
+figure: 15
+title: "TNEA LIF neuron membrane potential dynamics over T timesteps"
+task: visualize_neuron_dynamics
+
+backends:
+  - vgg16
+  - resnet50
+
+timesteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+layer: lif2
+
+sample_types:
+  - clean_correct
+  - clean_incorrect
+  - adv_detected
+  - adv_evaded
+  - adv_evaded_misclassified
+
+num_samples_per_type: 50
+
+output_format: numerical_arrays
+output: outputs/fig15

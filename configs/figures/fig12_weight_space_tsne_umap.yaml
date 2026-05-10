@@ -1,0 +1,28 @@
+figure: 12
+title: "t-SNE and UMAP visualization of probe weight space across attack types"
+task: visualize_weight_space
+
+backends:
+  - vgg16
+  - resnet50
+
+attacks:
+  - clean
+  - FGSM (eps=8/255)
+  - PGD (eps=8/255)
+  - PGD (eps=16/255)
+  - DTMI
+  - CW
+  - DeepFool
+  - AutoAttack-Linf (eps=8/255)
+  - Square (Q=2000)
+  - HopSkipJump (Q=2000)
+
+methods:
+  - tsne
+  - umap
+
+samples_per_attack: 200
+
+output_format: numerical_arrays
+output: outputs/fig12

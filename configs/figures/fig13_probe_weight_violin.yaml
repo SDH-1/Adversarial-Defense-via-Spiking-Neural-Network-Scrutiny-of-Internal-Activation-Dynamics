@@ -1,0 +1,16 @@
+figure: 13
+title: "Probe weight distribution violin plots per layer (clean vs adversarial)"
+task: visualize_probe_weight_violin
+
+backends:
+  - vgg16
+  - resnet50
+
+attacks:
+  - clean
+  - PGD (eps=8/255)
+  - PGD (eps=16/255)
+  - AutoAttack-Linf (eps=8/255)
+
+output_format: numerical_arrays
+output: outputs/fig13

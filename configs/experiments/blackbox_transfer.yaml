@@ -1,0 +1,34 @@
+title: "Black-box transfer attack evaluation"
+task: evaluate_transfer
+
+backends:
+  - vgg16
+  - resnet50
+
+source_models:
+  - vgg16
+  - resnet50
+  - wrn3410
+  - vit_b16
+
+attacks:
+  - name: PGD
+    eps: 0.03137
+    alpha: 0.00784
+    steps: 20
+  - name: DTMI
+    eps: 0.03137
+    alpha: 0.00784
+    steps: 7
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - ADR
+  - AAMR
+  - DSR
+  - Clf-ASR
+
+seeds: [42, 123, 999]
+output: outputs/experiment_5

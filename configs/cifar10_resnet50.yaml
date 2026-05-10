@@ -1,0 +1,41 @@
+experiment: cifar10_resnet50
+backend: resnet50
+dataset: cifar10
+
+probes:
+  layer_names: ["layer1", "layer2", "layer3", "layer4"]
+  num_probes: 4
+
+training:
+  batch_size: 32
+  epochs: 50
+  lr: 0.001
+  optimizer: AdamW
+  weight_decay: 0.01
+  train_samples: 30000
+  warmup_epochs: 5
+
+attack_pool:
+  pgd: 0.333
+  dtmi: 0.333
+  cw: 0.334
+
+model:
+  proj_dim: 256
+  hidden1: 1024
+  hidden2: 512
+  output_dim: 2
+  num_steps: 15
+  lif_threshold: 1.0
+  lif_decay: 0.25
+  surrogate_beta: 25.0
+  dpn_temperature: 0.5
+
+loss:
+  contrastive_weight: 0.1
+  contrastive_margin: 0.3
+  entropy_lambda: 0.005
+
+pretrained_backbone: original_resnet50_cifar10_pretrained.pth
+checkpoint_output: checkpoints/resnet50_cifar10_dpn_tnea.pth
+output_dir: outputs/cifar10_resnet50

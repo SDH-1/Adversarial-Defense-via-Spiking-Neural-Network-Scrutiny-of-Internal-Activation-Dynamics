@@ -1,0 +1,35 @@
+title: "Detection-abstention baseline comparison"
+task: evaluate_detection_baselines
+
+backends:
+  - vgg16
+  - resnet50
+
+baselines:
+  - name: "Feature Squeezing"
+  - name: "MagNet"
+  - name: "LID"
+  - name: "Mahalanobis"
+  - name: "Deep k-NN"
+  - name: "DPN-TNEA (ours)"
+
+attacks:
+  - FGSM (eps=8/255)
+  - PGD (eps=8/255)
+  - PGD (eps=16/255)
+  - CW
+  - AutoAttack-Linf (eps=8/255)
+  - Square (Q=2000)
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - FPR
+  - ADR
+  - AAMR
+  - DSR
+  - AUROC
+
+seeds: [42, 123, 999]
+output: outputs/experiment_13

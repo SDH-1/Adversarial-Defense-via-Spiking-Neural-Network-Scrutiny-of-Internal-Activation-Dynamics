@@ -1,0 +1,39 @@
+title: "Ablation study on loss components and architectural choices"
+task: evaluate_ablation
+
+backends:
+  - vgg16
+  - resnet50
+
+variants:
+  - name: "Full DPN-TNEA"
+    contrastive_weight: 0.1
+    contrastive_margin: 0.3
+    entropy_lambda: 0.005
+  - name: "w/o Contrastive Loss (Eq.9)"
+    contrastive_weight: 0.0
+    contrastive_margin: 0.3
+    entropy_lambda: 0.005
+  - name: "w/o Entropy Regularization (Eq.10)"
+    contrastive_weight: 0.1
+    contrastive_margin: 0.3
+    entropy_lambda: 0.0
+  - name: "w/o Dynamic Weights (uniform)"
+    use_uniform_weights: true
+  - name: "w/o Bypass Stream"
+    bypass_weight: 0.0
+
+contrastive_margin_sweep: [0.0, 0.1, 0.3, 0.5, 0.7, 1.0]
+entropy_lambda_sweep: [0.0, 0.001, 0.005, 0.01, 0.05, 0.1]
+
+attacks:
+  - PGD (eps=8/255)
+
+metrics:
+  - FPR
+  - ADR
+  - AAMR
+  - DSR
+
+seeds: [42, 123, 999]
+output: outputs/experiment_9

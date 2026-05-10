@@ -1,0 +1,19 @@
+figure: 14
+title: "TNEA separation capability scatter plot (anomaly score vs classification confidence)"
+task: visualize_tnea_separation
+
+backends:
+  - vgg16
+  - resnet50
+
+attacks:
+  - clean
+  - PGD (eps=8/255)
+  - AutoAttack-Linf (eps=8/255)
+
+x_axis: classifier_confidence
+y_axis: tnea_anomaly_score
+color_by: detection_correct
+
+output_format: numerical_arrays
+output: outputs/fig14

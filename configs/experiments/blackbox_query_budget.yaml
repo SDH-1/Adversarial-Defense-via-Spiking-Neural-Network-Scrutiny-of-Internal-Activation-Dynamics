@@ -1,0 +1,27 @@
+title: "Black-box attack query budget study"
+task: evaluate_query_budget
+
+backends:
+  - vgg16
+  - resnet50
+
+attacks:
+  - name: Square
+    norm: Linf
+    eps: 0.03137
+    n_queries: [100, 200, 500, 1000, 2000, 5000]
+    n_restarts: 1
+  - name: HopSkipJump
+    steps: [1, 5, 10, 20, 50]
+    initial_gradient_eval_steps: 100
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - ADR
+  - AAMR
+  - DSR
+
+seeds: [42, 123, 999]
+output: outputs/experiment_4

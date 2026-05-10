@@ -1,0 +1,16 @@
+figure: 7
+title: "Loss landscape visualization of detector under clean vs adversarial inputs"
+task: visualize_loss_landscape
+
+backends:
+  - vgg16
+  - resnet50
+
+directions: [random_radec, gradient_direction]
+resolution: 51
+range: [-1.0, 1.0]
+
+samples: 10
+
+output_format: numerical_arrays
+output: outputs/fig7

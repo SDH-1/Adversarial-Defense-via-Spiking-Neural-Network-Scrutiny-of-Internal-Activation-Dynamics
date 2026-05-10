@@ -1,0 +1,57 @@
+title: "ImageNet defense results"
+task: evaluate_imagenet
+
+backends:
+  - resnet50
+  - vit_b16
+
+attacks:
+  white_box:
+    - name: FGSM
+      eps: [0.03137, 0.06275]
+    - name: PGD
+      eps: [0.03137, 0.06275]
+      alpha_map: {0.03137: 0.00784, 0.06275: 0.01569}
+      steps: 20
+    - name: DTMI
+      eps: 0.03137
+      alpha: 0.00784
+      steps: 7
+    - name: CW
+      c: 1.0
+      kappa: 0
+      steps: 1000
+      lr: 0.01
+      binary_search_steps: 9
+    - name: AutoAttack
+      norm: Linf
+      eps: [0.03137, 0.06275]
+      version: standard
+  black_box:
+    - name: Square
+      norm: Linf
+      eps: 0.03137
+      n_queries: 5000
+      n_restarts: 1
+    - name: HopSkipJump
+      steps: 20
+      initial_gradient_eval_steps: 100
+
+calibration:
+  target_fpr: 0.01
+  percentile: 99
+
+metrics:
+  - FPR
+  - ADR
+  - AAR
+  - AACR
+  - AAMR
+  - DSR
+  - RAaccepted
+  - StdRA
+  - AUROC
+
+dataset: imagenet
+seeds: [42, 123, 999]
+output: outputs/experiment_3

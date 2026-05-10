@@ -1,0 +1,28 @@
+figure: 11
+title: "Detection-abstention comparison summary across baselines"
+task: visualize_detection_comparison
+
+backends:
+  - vgg16
+  - resnet50
+
+baselines:
+  - Feature Squeezing
+  - MagNet
+  - LID
+  - Mahalanobis
+  - Deep k-NN
+  - DPN-TNEA
+
+attacks:
+  - PGD (eps=8/255)
+  - AutoAttack-Linf (eps=8/255)
+
+metrics:
+  - FPR
+  - ADR
+  - DSR
+  - AUROC
+
+output_format: numerical_arrays
+output: outputs/fig11

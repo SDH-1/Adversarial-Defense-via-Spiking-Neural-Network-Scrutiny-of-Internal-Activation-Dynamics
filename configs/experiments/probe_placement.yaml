@@ -1,0 +1,48 @@
+title: "Probe placement study"
+task: evaluate_probe_placement
+
+backends:
+  - vgg16
+  - resnet50
+
+probe_configs:
+  vgg16:
+    - name: "Early only"
+      layers: ["features.6"]
+    - name: "Middle only"
+      layers: ["features.23"]
+    - name: "Late only"
+      layers: ["features.43"]
+    - name: "Early+Late"
+      layers: ["features.6", "features.43"]
+    - name: "Dense (all 5)"
+      layers: ["features.6", "features.13", "features.23", "features.33", "features.43"]
+    - name: "Coarse (3 spread)"
+      layers: ["features.6", "features.23", "features.43"]
+  resnet50:
+    - name: "Early only"
+      layers: ["layer1"]
+    - name: "Middle only"
+      layers: ["layer2"]
+    - name: "Late only"
+      layers: ["layer4"]
+    - name: "Early+Late"
+      layers: ["layer1", "layer4"]
+    - name: "All 4"
+      layers: ["layer1", "layer2", "layer3", "layer4"]
+
+attacks:
+  - PGD (eps=8/255)
+  - AutoAttack-Linf (eps=8/255)
+
+calibration:
+  target_fpr: 0.01
+
+metrics:
+  - ADR
+  - AAMR
+  - DSR
+  - AUROC
+
+seeds: [42, 123, 999]
+output: outputs/experiment_11

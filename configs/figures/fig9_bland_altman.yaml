@@ -1,0 +1,19 @@
+figure: 9
+title: "Bland-Altman consistency analysis between probe sensitivity and TNEA anomaly scores"
+task: visualize_bland_altman
+
+backends:
+  - vgg16
+  - resnet50
+
+attacks:
+  - clean
+  - PGD (eps=8/255)
+  - AutoAttack-Linf (eps=8/255)
+
+metrics:
+  - probe_sensitivity_score
+  - tnea_anomaly_score
+
+output_format: numerical_arrays
+output: outputs/fig9

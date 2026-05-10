@@ -1,0 +1,34 @@
+title: "Comparative analysis with RobustBench reported values"
+task: report_robustbench_values
+
+note: >
+  Values sourced from RobustBench (https://robustbench.github.io/)
+  for classifier-only baselines under AutoAttack-Linf (eps=8/255).
+  DPN-TNEA is a detection-abstention defense operating in a different paradigm;
+  DSR and RAaccepted are reported for comparison alongside StdRA.
+
+baselines:
+  - name: "Standard (no defense)"
+    source: RobustBench
+    metric: StdRA
+  - name: "Adversarial Training (Madry et al.)"
+    source: RobustBench
+    metric: StdRA
+  - name: "TRADES"
+    source: RobustBench
+    metric: StdRA
+  - name: "MART"
+    source: RobustBench
+    metric: StdRA
+  - name: "AWP"
+    source: RobustBench
+    metric: StdRA
+  - name: "DPN-TNEA (ours)"
+    source: this_work
+    metrics: [DSR, RAaccepted, StdRA]
+
+attacks:
+  - AutoAttack-Linf (eps=8/255)
+
+dataset: cifar10
+output: outputs/experiment_12
